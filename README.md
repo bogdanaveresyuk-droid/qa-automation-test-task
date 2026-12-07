@@ -175,3 +175,42 @@ Generated test reports and execution artifacts are excluded from version control
 - Test data is generated dynamically using Faker.
 - Shipping and payment methods are selected randomly during execution.
 - The test uses Playwright locators and assertions to interact with and validate UI elements.
+## Test Failure Reporting and Artifacts
+
+Playwright is configured to collect debugging artifacts when a test fails.
+
+The following artifacts are retained for failed tests:
+
+- **Screenshot** — captures the browser state at the time of failure.
+- **Video** — records the test execution to help investigate unexpected behavior.
+- **Trace** — provides detailed execution information, including test actions, locator activity, network requests, and page snapshots.
+
+### Configuration
+
+The following Playwright options are used:
+
+```typescript
+use: {
+  screenshot: 'only-on-failure',
+  video: 'retain-on-failure',
+  trace: 'retain-on-failure',
+},
+```
+
+### Viewing Test Reports
+
+An HTML report is generated after test execution:
+
+```bash
+npx playwright show-report
+```
+
+To inspect a trace file:
+
+```bash
+npx playwright show-trace path/to/trace.zip
+```
+
+Test results and debugging artifacts are stored in the `test-results/` directory. HTML reports are stored in `playwright-report/`.
+
+These artifacts help identify the root cause of test failures and simplify debugging.
